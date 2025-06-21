@@ -1,0 +1,29 @@
+Create a UrlsController. It should have 2 endpoints:
+ - POST /shortner to accept a long URL and return a short URL
+ - GET /expand/:id to return the original long URL
+Store the data in Rails.cache instead of a database.
+
+In the shortner method, create a 6-character random ID using SecureRandom and save the long URL in Rails.cache with that ID.
+Also, save the reverse mapping (long URL → short ID) so that repeated requests for the same URL return the same short ID.
+
+In the expand method, accept the ID from the params, look up the original URL in Rails.cache, and return it. Return 404 if not found.
+
+Add RSpec to the Gemfile and set it up.
+
+Write RSpec tests for the UrlsController:
+ - Test that a long URL returns a short URL.
+ - Test that the short URL can be expanded back to the original.
+ - Test that a 404 is returned for unknown IDs.
+
+In the test environment (config/environments/test.rb), configure Rails to use :memory_store for Rails.cache instead of :null_store.
+Clear Rails.cache before each test.
+
+Refactor the URL shortening logic into a service object called UrlShortnerService.
+Move the logic for ID generation, Rails.cache storage, and lookup into this service.
+
+Generate curl commands to test the Rails API:
+  1. A POST request to /shortner with a long URL in JSON format
+  2. A GET request to /expand/:id to retrieve the original URL
+Include headers like Content-Type: application/json
+
+Add all the prompts to cursor_prompts.txt
